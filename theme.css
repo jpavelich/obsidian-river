@@ -1,0 +1,260 @@
+/* River — a minimal Obsidian theme with a warm, quiet palette.
+   Surfaces are separated by shade and space, with very few lines. */
+
+/* ---------- 1. Type and shape ---------- */
+body {
+  --font-interface-theme: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont;
+  --font-text-theme: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont;
+
+  --accent-h: 204;
+  --accent-s: 20%;
+  --accent-l: 47%;
+
+  --radius-s: 6px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+
+  --line-height-normal: 1.6;
+  --file-line-width: 700px;
+  --file-margins: 40px 40px;
+
+  --inline-title-size: 2em;
+  --inline-title-weight: 650;
+  --inline-title-margin-bottom: 0.75em;
+  --h1-size: 1.6em;
+  --h2-size: 1.35em;
+  --h3-size: 1.15em;
+  --h1-weight: 650;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h1-letter-spacing: -0.02em;
+  --h2-letter-spacing: -0.015em;
+  --heading-spacing: 2rem;
+
+  --blockquote-border-thickness: 4px;
+  --blockquote-font-style: italic;
+  --blockquote-style: italic;
+
+  --checkbox-radius: 5px;
+  --tag-radius: 2em;
+}
+
+/* ---------- 2. Colour ---------- */
+.theme-light {
+  --river-paper: #f7f4ee;
+  --river-shade: #eeeae1;
+  --river-raised: #fdfcf9;
+  --river-ink: #2e3237;
+  --river-soft: #6c655a;
+  --river-faint: #8a8173;
+  --river-line: #ddd5c8;
+  --river-water: #5f7c8f;
+  --river-water-deep: #4c6678;
+  --river-hover: rgba(46, 50, 55, 0.055);
+  --river-active: rgba(46, 50, 55, 0.09);
+}
+
+.theme-dark {
+  --river-paper: #222427;
+  --river-shade: #1a1c1e;
+  --river-raised: #2b2e32;
+  --river-ink: #e6e1d8;
+  --river-soft: #a8a093;
+  --river-faint: #7f786d;
+  --river-line: #3a3c40;
+  --river-water: #7c9bb0;
+  --river-water-deep: #9db8ca;
+  --river-hover: rgba(247, 244, 238, 0.055);
+  --river-active: rgba(247, 244, 238, 0.095);
+}
+
+.theme-light,
+.theme-dark {
+  --background-primary: var(--river-paper);
+  --background-primary-alt: var(--river-shade);
+  --background-secondary: var(--river-shade);
+  --background-secondary-alt: var(--river-shade);
+  --background-modifier-hover: var(--river-hover);
+  --background-modifier-active-hover: var(--river-active);
+  --background-modifier-border: var(--river-line);
+  --background-modifier-border-hover: var(--river-faint);
+  --background-modifier-form-field: var(--river-raised);
+
+  --text-normal: var(--river-ink);
+  --text-muted: var(--river-soft);
+  --text-faint: var(--river-faint);
+  --text-accent: var(--river-water-deep);
+  --text-accent-hover: var(--river-water);
+
+  --interactive-normal: var(--river-raised);
+  --interactive-hover: var(--river-shade);
+  --interactive-accent: var(--river-water);
+  --interactive-accent-hover: var(--river-water-deep);
+
+  --blockquote-border-color: var(--river-line);
+  --blockquote-color: var(--river-soft);
+  --code-background: var(--river-shade);
+  --hr-color: var(--river-line);
+  --hr-thickness: 1px;
+
+  --tag-color: var(--river-water-deep);
+  --tag-background: var(--river-hover);
+  --tag-border-color: transparent;
+
+  /* Dividers off */
+  --divider-color: transparent;
+  --divider-color-hover: var(--river-line);
+  --tab-outline-width: 0px;
+  --tab-outline-color: transparent;
+  --tab-divider-color: transparent;
+  --titlebar-border-width: 0px;
+  --status-bar-border-width: 0px;
+  --nav-indentation-guide-color: transparent;
+
+  /* Sidebar and tabs */
+  --titlebar-background: var(--river-shade);
+  --titlebar-background-focused: var(--river-shade);
+  --ribbon-background: var(--river-shade);
+  --ribbon-background-collapsed: var(--river-shade);
+  --tab-container-background: var(--river-shade);
+  --nav-item-color: var(--river-soft);
+  --nav-item-background-hover: var(--river-hover);
+  --nav-item-background-active: var(--river-active);
+  --nav-item-weight-active: 500;
+  --icon-color: var(--river-faint);
+  --icon-color-hover: var(--river-ink);
+  --status-bar-background: var(--river-paper);
+
+  /* Tables and properties: horizontal rules only */
+  --table-border-color: var(--river-line);
+  --table-column-first-border-width: 0px;
+  --table-column-last-border-width: 0px;
+  --table-header-weight: 600;
+  --metadata-divider-width: 0px;
+  --metadata-border-width: 0px;
+}
+
+/* ---------- 3. Layout ---------- */
+
+/* The note sits on a rounded sheet above the shaded window */
+body:not(.is-mobile) .workspace-split.mod-root {
+  background-color: var(--river-shade);
+}
+
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tab-container {
+  margin: 0 6px 6px;
+  border-radius: var(--radius-l);
+  background-color: var(--river-paper);
+  border: 1px solid var(--river-line);
+  overflow: hidden;
+}
+
+/* Tabs: no shading; with several open, the active title turns river blue */
+body:not(.is-mobile) .workspace-tab-header-container {
+  border: none;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header {
+  padding-bottom: 5px;
+  background: transparent;
+  box-shadow: none;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header::before,
+body:not(.is-mobile) .mod-root .workspace-tab-header::after {
+  display: none;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header .workspace-tab-header-inner,
+body:not(.is-mobile) .mod-root .workspace-tab-header .workspace-tab-header-inner:hover {
+  padding-inline: 12px;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header .workspace-tab-header-inner-title {
+  font-weight: 400;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header.is-active:not(:only-child) .workspace-tab-header-inner-title {
+  color: var(--interactive-accent);
+}
+
+/* Terminal: it reads its background from <body>, so give <body> the shade
+   (matching the sidebar) and hand the paper colour back to everything inside */
+body.theme-light,
+body.theme-dark {
+  --background-primary: var(--river-shade);
+
+  /* Obsidian derives these from the line above, so pin them back */
+  --file-header-background: var(--river-paper);
+  --file-header-background-focused: var(--river-paper);
+  --tab-background-active: var(--river-paper);
+  --canvas-background: var(--river-paper);
+  --pdf-background: var(--river-paper);
+  --pdf-page-background: var(--river-paper);
+  --pdf-sidebar-background: var(--river-paper);
+  --mermaid-background: var(--river-paper);
+  --search-result-background: var(--river-paper);
+  --setting-items-background: var(--river-paper);
+  --checkbox-marker-color: var(--river-paper);
+  --drag-item-background: var(--river-paper);
+  --modal-background: var(--river-raised);
+  --prompt-background: var(--river-raised);
+  --suggestion-background: var(--river-raised);
+}
+
+body > * {
+  --background-primary: var(--river-paper);
+}
+
+/* Remaining chrome lines */
+.workspace-ribbon::before,
+.workspace-tab-header-container::before,
+.workspace-tab-header-container::after {
+  border: none;
+  box-shadow: none;
+}
+
+.workspace-ribbon.mod-left,
+.view-header,
+.nav-header,
+.workspace-sidedock-vault-profile {
+  border: none;
+}
+
+.view-header-title-container:not(.mod-at-end)::after {
+  display: none;
+}
+
+/* ---------- 4. Content ---------- */
+.markdown-rendered blockquote {
+  padding-inline-start: 20px;
+  border-radius: 2px;
+}
+
+.markdown-rendered th,
+.markdown-rendered td,
+.markdown-source-view.mod-cm6 .cm-table-widget th,
+.markdown-source-view.mod-cm6 .cm-table-widget td {
+  border-inline: none;
+}
+
+.markdown-rendered img,
+.markdown-source-view.mod-cm6 .image-embed img {
+  border-radius: var(--radius-m);
+}
+
+.callout {
+  border: none;
+  border-radius: var(--radius-m);
+}
+
+.menu,
+.modal,
+.prompt,
+.suggestion-container,
+.popover.hover-popover {
+  background-color: var(--river-raised);
+  border-color: var(--river-line);
+}
