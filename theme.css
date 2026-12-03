@@ -123,7 +123,7 @@ body {
   --nav-item-weight-active: 500;
   --icon-color: var(--river-faint);
   --icon-color-hover: var(--river-ink);
-  --status-bar-background: var(--river-paper);
+  --status-bar-background: transparent;
 
   /* Tables and properties: horizontal rules only */
   --table-border-color: var(--river-line);

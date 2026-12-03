@@ -2,6 +2,10 @@
 
 A minimal theme for [Obsidian](https://obsidian.md): warm paper, charcoal ink and a muted river blue, with very few dividing lines.
 
+![River in light mode](screenshots/light.png)
+
+![River in dark mode](screenshots/dark.png)
+
 ## Features
 
 - Light and dark modes
