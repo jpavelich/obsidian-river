@@ -258,3 +258,13 @@ body > * {
   background-color: var(--river-raised);
   border-color: var(--river-line);
 }
+
+/* Left sidebar search field matches the note sheet */
+.workspace-split.mod-left-split {
+  --background-modifier-form-field: var(--river-paper);
+}
+
+.workspace-split.mod-left-split .search-input-container input {
+  background-color: var(--river-paper);
+  border-radius: var(--radius-l);
+}
